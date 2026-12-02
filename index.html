@@ -1,0 +1,1444 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ekspedisi Mesin Alkimia: Misteri Pulau Fungsi</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cinzel Decorative untuk nuansa fantasi alkimia & Plus Jakarta Sans untuk keterbacaan materi/matematika -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome untuk Ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        fantasy: ['"Cinzel Decorative"', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        math: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    colors: {
+                        arcane: {
+                            950: '#090714',
+                            900: '#120e26',
+                            800: '#1c163b',
+                            700: '#2b2259',
+                        },
+                        emeraldGlow: '#10b981',
+                        goldArcane: '#f59e0b',
+                    },
+                    animation: {
+                        'float': 'float 4s ease-in-out infinite',
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'spin-slow': 'spin 12s linear infinite',
+                        'shake': 'shake 0.45s cubic-bezier(.36,.07,.19,.97) both',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-8px)' },
+                        },
+                        shake: {
+                            '10%, 90%': { transform: 'translate3d(-1px, 0, 0)' },
+                            '20%, 80%': { transform: 'translate3d(2px, 0, 0)' },
+                            '30%, 50%, 70%': { transform: 'translate3d(-4px, 0, 0)' },
+                            '40%, 60%': { transform: 'translate3d(4px, 0, 0)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Latar belakang mistis bertekstur halus */
+        body {
+            background-color: #090714;
+            background-image: 
+                radial-gradient(circle at 15% 20%, rgba(16, 185, 129, 0.12) 0%, transparent 40%),
+                radial-gradient(circle at 85% 75%, rgba(139, 92, 246, 0.16) 0%, transparent 45%),
+                radial-gradient(circle at 50% 50%, rgba(245, 158, 11, 0.05) 0%, transparent 60%);
+            min-height: 100vh;
+            color: #f1f5f9;
+            overflow-x: hidden;
+        }
+
+        /* Glassmorphism panel ala laboratorium alkimia */
+        .alchemy-card {
+            background: rgba(20, 16, 44, 0.78);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(245, 158, 11, 0.25);
+            box-shadow: 0 15px 35px -5px rgba(0, 0, 0, 0.6), inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+        }
+
+        .alchemy-card-emerald {
+            background: rgba(13, 33, 32, 0.75);
+            border: 1px solid rgba(16, 185, 129, 0.35);
+            box-shadow: 0 0 25px rgba(16, 185, 129, 0.12);
+        }
+
+        /* Tombol bergaya game dengan efek tekan dan pendaran */
+        .btn-arcane {
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+            color: #090714;
+            font-weight: 700;
+            box-shadow: 0 4px 15px rgba(245, 158, 11, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+            transition: all 0.2s ease;
+        }
+        .btn-arcane:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 22px rgba(245, 158, 11, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+            filter: brightness(1.06);
+        }
+        .btn-arcane:active:not(:disabled) {
+            transform: translateY(1px);
+        }
+
+        .btn-emerald {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: #ffffff;
+            font-weight: 700;
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+            transition: all 0.2s ease;
+        }
+        .btn-emerald:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 22px rgba(16, 185, 129, 0.55);
+        }
+
+        /* Animasi transisi antar tahap */
+        .stage-section {
+            animation: fadeInScale 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes fadeInScale {
+            from { opacity: 0; transform: translateY(14px) scale(0.985); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        /* Aliran energi pipa mesin simulasi */
+        .pipe-flow {
+            background: linear-gradient(90deg, #334155 0%, #10b981 50%, #f59e0b 100%);
+            background-size: 200% 100%;
+            animation: flowBeam 1.2s linear infinite;
+        }
+        @keyframes flowBeam {
+            0% { background-position: 100% 0; }
+            100% { background-position: -100% 0; }
+        }
+
+        /* Notasi matematika rapi */
+        .math-expr {
+            font-family: 'JetBrains Mono', monospace;
+            letter-spacing: -0.02em;
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #090714; }
+        ::-webkit-scrollbar-thumb { background: #2b2259; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #f59e0b; }
+    </style>
+</head>
+<body class="antialiased selection:bg-amber-500 selection:text-slate-950 flex flex-col">
+
+    <!-- ==================== HEADER / HUD BAR ==================== -->
+    <header id="game-hud" class="sticky top-0 z-40 bg-arcane-950/85 backdrop-blur-md border-b border-amber-500/20 px-4 py-3 hidden">
+        <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-3">
+            <!-- Identitas Pemain -->
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-500 to-purple-700 flex items-center justify-center shadow-lg border border-amber-300/40">
+                    <i class="fa-solid fa-flask-vial text-white text-lg"></i>
+                </div>
+                <div>
+                    <div class="text-xs text-amber-400/90 font-semibold uppercase tracking-wider">Alkemis Muda</div>
+                    <div id="hud-player-name" class="font-bold text-sm sm:text-base text-white truncate max-w-[140px] sm:max-w-[200px]">Petualang</div>
+                </div>
+            </div>
+
+            <!-- Indikator Tahap Perjalanan (Breadcrumb) -->
+            <div class="hidden md:flex items-center gap-2 text-xs font-semibold">
+                <span id="nav-step-1" class="px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-300 border border-amber-500/40">1. Misi</span>
+                <i class="fa-solid fa-chevron-right text-slate-600 text-[10px]"></i>
+                <span id="nav-step-2" class="px-2.5 py-1 rounded-lg bg-slate-800/70 text-slate-400 border border-slate-700">2. Perpustakaan</span>
+                <i class="fa-solid fa-chevron-right text-slate-600 text-[10px]"></i>
+                <span id="nav-step-3" class="px-2.5 py-1 rounded-lg bg-slate-800/70 text-slate-400 border border-slate-700">3. Mesin Ujian</span>
+                <i class="fa-solid fa-chevron-right text-slate-600 text-[10px]"></i>
+                <span id="nav-step-4" class="px-2.5 py-1 rounded-lg bg-slate-800/70 text-slate-400 border border-slate-700">4. Portal</span>
+            </div>
+
+            <!-- Status Energi, Kristal & Audio -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <!-- Nyawa (Tampil aktif saat kuis atau status umum) -->
+                <div id="hud-hearts" class="flex items-center gap-1 bg-slate-900/90 px-2.5 py-1.5 rounded-xl border border-rose-500/30" title="Nyawa Alkemis">
+                    <i class="fa-solid fa-heart text-rose-500 text-sm"></i>
+                    <i class="fa-solid fa-heart text-rose-500 text-sm"></i>
+                    <i class="fa-solid fa-heart text-rose-500 text-sm"></i>
+                </div>
+
+                <!-- Skor Energi -->
+                <div class="flex items-center gap-1.5 bg-slate-900/90 px-3 py-1.5 rounded-xl border border-emerald-500/30" title="Skor Energi Alkimia">
+                    <i class="fa-solid fa-bolt text-emerald-400 text-sm"></i>
+                    <span id="hud-score" class="font-math font-bold text-emerald-300 text-sm">0</span>
+                </div>
+
+                <!-- Tombol Mute / Unmute Audio -->
+                <button id="btn-toggle-audio" onclick="toggleAudio()" class="w-9 h-9 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-600/50 flex items-center justify-center text-amber-300 transition" title="Suara Efek">
+                    <i id="audio-icon" class="fa-solid fa-volume-high text-sm"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== KOTAK NOTIFIKASI CUSTOM (PENGGANTI ALERT) ==================== -->
+    <div id="toast-box" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none max-w-sm">
+        <div class="alchemy-card px-4 py-3 rounded-2xl border-amber-400/50 flex items-center gap-3 shadow-2xl">
+            <i id="toast-icon" class="fa-solid fa-sparkles text-amber-400 text-lg"></i>
+            <p id="toast-message" class="text-sm font-medium text-slate-100">Notifikasi</p>
+        </div>
+    </div>
+
+    <!-- ==================== KONTEN UTAMA (MULTI-STAGE SPA) ==================== -->
+    <main class="flex-grow flex items-center justify-center p-4 sm:p-6 md:p-8">
+        <div class="w-full max-w-4xl">
+
+            <!-- =====================================================================
+                 LAYAR 0: START SCREEN (LAYAR PEMBUKA)
+            ====================================================================== -->
+            <section id="stage-0" class="stage-section">
+                <div class="alchemy-card rounded-3xl p-6 sm:p-10 md:p-12 text-center relative overflow-hidden">
+                    <!-- Ornamen lingkaran alkimia berputar halus di latar belakang -->
+                    <div class="absolute -top-24 -right-24 w-64 h-64 rounded-full border border-amber-500/15 border-dashed animate-spin-slow pointer-events-none"></div>
+                    <div class="absolute -bottom-24 -left-24 w-64 h-64 rounded-full border border-emerald-500/15 border-dashed animate-spin-slow pointer-events-none"></div>
+
+                    <!-- Badge Mata Pelajaran -->
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-purple-950/80 border border-purple-400/30 text-purple-200 text-xs sm:text-sm font-semibold mb-6">
+                        <i class="fa-solid fa-hat-wizard text-amber-400"></i>
+                        <span>Matematika Kelas XI • Fungsi Komposisi</span>
+                    </div>
+
+                    <!-- Ikon Utama -->
+                    <div class="w-20 h-20 sm:w-24 sm:h-24 mx-auto mb-6 rounded-3xl bg-gradient-to-br from-amber-500/20 via-purple-600/20 to-emerald-500/20 border border-amber-400/40 flex items-center justify-center shadow-lg animate-float">
+                        <i class="fa-solid fa-atom text-4xl sm:text-5xl text-amber-400 drop-shadow-[0_0_12px_rgba(245,158,11,0.6)]"></i>
+                    </div>
+
+                    <!-- Judul Game -->
+                    <h1 class="font-fantasy text-2xl sm:text-4xl md:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-yellow-100 to-emerald-300 leading-tight mb-3">
+                        Ekspedisi Mesin Alkimia
+                    </h1>
+                    <p class="font-fantasy text-base sm:text-xl text-amber-400/90 tracking-wide mb-6">
+                        ~ Misteri Pulau Fungsi ~
+                    </p>
+
+                    <!-- Narasi Cerita -->
+                    <div class="max-w-2xl mx-auto bg-slate-950/60 border border-slate-700/60 rounded-2xl p-4 sm:p-5 mb-8 text-left sm:text-center">
+                        <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                            Kapal udaramu terdampar di <span class="text-emerald-400 font-semibold">Pulau Fungsi</span> yang diselimuti kabut kuantum! Satu-satunya jalan pulang adalah mengaktifkan kembali <span class="text-amber-300 font-semibold">Mesin Transmutasi Agung</span> dengan merangkai mesin-mesin fungsi secara berurutan dan mengumpulkan <span class="text-purple-300 font-semibold">3 Kristal Energi</span>.
+                        </p>
+                    </div>
+
+                    <!-- Form Input Nama Pemain -->
+                    <div class="max-w-md mx-auto space-y-4">
+                        <div class="text-left">
+                            <label for="input-player-name" class="block text-xs font-bold uppercase tracking-wider text-amber-300 mb-2 ml-1">
+                                <i class="fa-solid fa-feather-pointed mr-1.5"></i> Masukkan Nama Alkemis Muda:
+                            </label>
+                            <input type="text" id="input-player-name" placeholder="Contoh: Raka Pratama / Kelas XI-A" maxlength="32"
+                                class="w-full px-4 py-3.5 rounded-2xl bg-slate-900/90 border border-amber-500/40 text-white placeholder-slate-500 focus:outline-none focus:border-emerald-400 focus:ring-2 focus:ring-emerald-400/30 transition text-base">
+                        </div>
+
+                        <button onclick="startExpedition()" class="w-full btn-arcane py-4 px-6 rounded-2xl text-base sm:text-lg flex items-center justify-center gap-3 cursor-pointer">
+                            <span>Mulai Ekspedisi</span>
+                            <i class="fa-solid fa-compass text-xl"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =====================================================================
+                 TAHAP 1: GERBANG KEBERANGKATAN (TUJUAN PEMBELAJARAN)
+            ====================================================================== -->
+            <section id="stage-1" class="stage-section hidden">
+                <div class="alchemy-card rounded-3xl p-6 sm:p-8 md:p-10">
+                    <!-- Header Tahap 1 -->
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-700/70 pb-5 mb-6">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-widest text-emerald-400">Tahap 1 • Gerbang Keberangkatan</span>
+                            <h2 class="font-fantasy text-xl sm:text-3xl text-amber-300 mt-1">Peta Misi Penjaga Portal</h2>
+                        </div>
+                        <div class="flex items-center gap-3 bg-purple-950/70 px-4 py-2.5 rounded-2xl border border-purple-500/30">
+                            <i class="fa-solid fa-scroll text-amber-400 text-xl"></i>
+                            <span class="text-xs sm:text-sm text-purple-200 font-medium">4 Target Ekspedisi</span>
+                        </div>
+                    </div>
+
+                    <!-- Dialog Penjaga Portal -->
+                    <div class="flex items-start gap-4 bg-slate-900/80 border border-amber-500/25 rounded-2xl p-4 sm:p-5 mb-7">
+                        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-purple-600 to-indigo-800 flex-shrink-0 flex items-center justify-center border border-purple-300/40 shadow-md">
+                            <i class="fa-solid fa-user-astronaut text-white text-xl"></i>
+                        </div>
+                        <div>
+                            <div class="text-xs font-bold text-amber-400 uppercase tracking-wider mb-1">Archmage Euler • Penjaga Portal</div>
+                            <p class="text-sm sm:text-base text-slate-200 leading-relaxed">
+                                "Selamat datang, Alkemis <span id="welcome-player-span" class="text-emerald-400 font-bold">Petualang</span>! Sebelum menyentuh tuas mesin di pulau ini, pahami keempat Misi Utama berikut agar transmutasi energimu tidak meledak:"
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Grid 4 Tujuan Pembelajaran -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
+                        <!-- Misi 1 -->
+                        <div class="bg-slate-900/70 hover:bg-slate-800/80 border border-emerald-500/30 rounded-2xl p-5 transition group">
+                            <div class="flex items-center gap-3 mb-2.5">
+                                <span class="w-8 h-8 rounded-xl bg-emerald-500/20 text-emerald-400 font-bold flex items-center justify-center border border-emerald-500/40">1</span>
+                                <h3 class="font-bold text-emerald-300 text-base">Memahami Konsep Dasar</h3>
+                            </div>
+                            <p class="text-sm text-slate-300 leading-relaxed">
+                                Menjelaskan konsep penggabungan dua mesin fungsi berantai menjadi satu fungsi komposisi <span class="math-expr text-amber-300 font-semibold">(f ∘ g)(x) = f(g(x))</span>.
+                            </p>
+                        </div>
+
+                        <!-- Misi 2 -->
+                        <div class="bg-slate-900/70 hover:bg-slate-800/80 border border-amber-500/30 rounded-2xl p-5 transition group">
+                            <div class="flex items-center gap-3 mb-2.5">
+                                <span class="w-8 h-8 rounded-xl bg-amber-500/20 text-amber-400 font-bold flex items-center justify-center border border-amber-500/40">2</span>
+                                <h3 class="font-bold text-amber-300 text-base">Menentukan Rumus Fungsi</h3>
+                            </div>
+                            <p class="text-sm text-slate-300 leading-relaxed">
+                                Menentukan rumus fungsi komposisi maupun komponen pembentuknya (fungsi aljabar linear dan kuadrat).
+                            </p>
+                        </div>
+
+                        <!-- Misi 3 -->
+                        <div class="bg-slate-900/70 hover:bg-slate-800/80 border border-purple-500/30 rounded-2xl p-5 transition group">
+                            <div class="flex items-center gap-3 mb-2.5">
+                                <span class="w-8 h-8 rounded-xl bg-purple-500/20 text-purple-300 font-bold flex items-center justify-center border border-purple-500/40">3</span>
+                                <h3 class="font-bold text-purple-300 text-base">Menganalisis Sifat Komposisi</h3>
+                            </div>
+                            <p class="text-sm text-slate-300 leading-relaxed">
+                                Mengidentifikasi sifat operasi fungsi komposisi: <span class="text-rose-300 font-medium">tidak komutatif</span>, <span class="text-emerald-300 font-medium">asosiatif</span>, serta elemen identitas.
+                            </p>
+                        </div>
+
+                        <!-- Misi 4 -->
+                        <div class="bg-slate-900/70 hover:bg-slate-800/80 border border-cyan-500/30 rounded-2xl p-5 transition group">
+                            <div class="flex items-center gap-3 mb-2.5">
+                                <span class="w-8 h-8 rounded-xl bg-cyan-500/20 text-cyan-300 font-bold flex items-center justify-center border border-cyan-500/40">4</span>
+                                <h3 class="font-bold text-cyan-300 text-base">Aplikasi Masalah Nyata</h3>
+                            </div>
+                            <p class="text-sm text-slate-300 leading-relaxed">
+                                Menyelesaikan permasalahan kontekstual kehidupan sehari-hari (seperti proses produksi bertahap) menggunakan fungsi komposisi.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Tombol Navigasi -->
+                    <div class="flex justify-end">
+                        <button onclick="goToStage(2)" class="btn-emerald py-3.5 px-7 rounded-2xl text-sm sm:text-base flex items-center gap-3 cursor-pointer">
+                            <span>Masuk ke Perpustakaan Kuno</span>
+                            <i class="fa-solid fa-book-sparkles"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =====================================================================
+                 TAHAP 2: PERPUSTAKAAN KUNO (MATERI & SIMULASI MESIN INTERAKTIF)
+            ====================================================================== -->
+            <section id="stage-2" class="stage-section hidden">
+                <div class="alchemy-card rounded-3xl p-6 sm:p-8">
+                    <!-- Header Tahap 2 -->
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-700/70 pb-4 mb-6">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-widest text-amber-400">Tahap 2 • Perpustakaan Kuno</span>
+                            <h2 class="font-fantasy text-xl sm:text-3xl text-white mt-1">Kitab & Simulator Mesin Fungsi</h2>
+                        </div>
+                        <button onclick="goToStage(1)" class="text-xs text-slate-400 hover:text-amber-300 flex items-center gap-1.5 self-start sm:self-auto cursor-pointer">
+                            <i class="fa-solid fa-arrow-left"></i> Kembali ke Misi
+                        </button>
+                    </div>
+
+                    <!-- Tab Navigasi 3 Gulungan Perkamen -->
+                    <div class="grid grid-cols-3 gap-2 sm:gap-3 mb-5">
+                        <button id="tab-scroll-1" onclick="selectScroll(1)" class="py-3 px-2 sm:px-4 rounded-2xl font-bold text-xs sm:text-sm border transition flex items-center justify-center gap-2 bg-amber-500/20 border-amber-400 text-amber-300 cursor-pointer">
+                            <i class="fa-solid fa-scroll"></i>
+                            <span>Gulungan I: Konsep</span>
+                        </button>
+                        <button id="tab-scroll-2" onclick="selectScroll(2)" class="py-3 px-2 sm:px-4 rounded-2xl font-bold text-xs sm:text-sm border transition flex items-center justify-center gap-2 bg-slate-900/70 border-slate-700 text-slate-400 hover:text-slate-200 cursor-pointer">
+                            <i class="fa-solid fa-gears"></i>
+                            <span>Gulungan II: Syarat</span>
+                        </button>
+                        <button id="tab-scroll-3" onclick="selectScroll(3)" class="py-3 px-2 sm:px-4 rounded-2xl font-bold text-xs sm:text-sm border transition flex items-center justify-center gap-2 bg-slate-900/70 border-slate-700 text-slate-400 hover:text-slate-200 cursor-pointer">
+                            <i class="fa-solid fa-scale-balanced"></i>
+                            <span>Gulungan III: Sifat</span>
+                        </button>
+                    </div>
+
+                    <!-- Konten Gulungan Perkamen -->
+                    <div class="bg-slate-950/75 border border-amber-500/25 rounded-2xl p-5 sm:p-6 mb-7 min-h-[175px]">
+                        <!-- Isi Gulungan 1 -->
+                        <div id="scroll-content-1" class="space-y-3">
+                            <h3 class="text-lg font-bold text-amber-300 flex items-center gap-2">
+                                <i class="fa-solid fa-link text-emerald-400"></i>
+                                Konsep Mesin Berantai (Fungsi Komposisi)
+                            </h3>
+                            <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+                                Fungsi komposisi adalah penggabungan operasi dua fungsi secara berurutan sehingga menghasilkan sebuah fungsi baru. Bayangkan bahan mentah <span class="math-expr text-cyan-300 font-bold">x</span> diproses di <strong>Mesin g</strong> terlebih dahulu, lalu hasilnya langsung dimasukkan ke <strong>Mesin f</strong>.
+                            </p>
+                            <div class="bg-slate-900/90 border border-emerald-500/30 rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                                <span class="math-expr text-base sm:text-lg font-bold text-emerald-300">(f ∘ g)(x) = f(g(x))</span>
+                                <span class="text-xs text-slate-400">Dibaca: <em>"f bundaran g dari x"</em> (kerjakan <strong>g(x)</strong> dulu, baru <strong>f</strong>!)</span>
+                            </div>
+                        </div>
+
+                        <!-- Isi Gulungan 2 -->
+                        <div id="scroll-content-2" class="space-y-3 hidden">
+                            <h3 class="text-lg font-bold text-amber-300 flex items-center gap-2">
+                                <i class="fa-solid fa-plug-circle-check text-emerald-400"></i>
+                                Syarat Tersambungnya Dua Mesin
+                            </h3>
+                            <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+                                Tidak semua mesin alkimia bisa disambungkan sembarangan! Agar fungsi komposisi <span class="math-expr text-amber-300">(f ∘ g)(x)</span> terdefinisi, hasil keluaran (Range) dari mesin pertama <span class="math-expr text-cyan-300">g</span> harus memiliki irisan dengan daerah asal (Domain) mesin kedua <span class="math-expr text-purple-300">f</span>.
+                            </p>
+                            <div class="bg-slate-900/90 border border-purple-500/30 rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                                <span class="math-expr text-base sm:text-lg font-bold text-purple-300">R<sub>g</sub> ∩ D<sub>f</sub> ≠ ∅</span>
+                                <span class="text-xs text-slate-400">Irisan Range fungsi <strong>g</strong> dan Domain fungsi <strong>f</strong> bukan himpunan kosong.</span>
+                            </div>
+                        </div>
+
+                        <!-- Isi Gulungan 3 -->
+                        <div id="scroll-content-3" class="space-y-3 hidden">
+                            <h3 class="text-lg font-bold text-amber-300 flex items-center gap-2">
+                                <i class="fa-solid fa-gavel text-emerald-400"></i>
+                                Tiga Hukum Mesin Alkimia (Sifat-sifat)
+                            </h3>
+                            <ul class="space-y-2 text-sm text-slate-300">
+                                <li class="flex items-start gap-2">
+                                    <i class="fa-solid fa-xmark text-rose-400 mt-1"></i>
+                                    <span><strong>Tidak Komutatif:</strong> <span class="math-expr text-rose-300">(f ∘ g)(x) ≠ (g ∘ f)(x)</span> — Urutan mesin sangat menentukan hasil! (Seperti memakai kaus kaki lalu sepatu ≠ memakai sepatu lalu kaus kaki).</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i class="fa-solid fa-check text-emerald-400 mt-1"></i>
+                                    <span><strong>Bersifat Asosiatif:</strong> <span class="math-expr text-emerald-300">((f ∘ g) ∘ h)(x) = (f ∘ (g ∘ h))(x)</span> — Pengelompokan kurung pada 3 mesin berantai menghasilkan nilai sama.</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i class="fa-solid fa-check text-cyan-400 mt-1"></i>
+                                    <span><strong>Memiliki Identitas:</strong> <span class="math-expr text-cyan-300">(f ∘ I)(x) = (I ∘ f)(x) = f(x)</span> dengan fungsi identitas <span class="math-expr">I(x) = x</span>.</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- ==================== SIMULASI MINI MESIN FUNGSI INTERAKTIF ==================== -->
+                    <div class="alchemy-card-emerald rounded-2xl p-5 sm:p-6 mb-8">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                            <div>
+                                <span class="text-xs font-bold uppercase tracking-wider text-emerald-400"><i class="fa-solid fa-flask mr-1"></i> Laboratorium Uji Coba</span>
+                                <h3 class="text-base sm:text-lg font-bold text-white">Simulasi Mesin Komposisi <span class="math-expr text-amber-300">(f ∘ g)(x) = f(g(x))</span></h3>
+                            </div>
+                            <span class="text-xs text-emerald-200/80 bg-emerald-950/90 px-3 py-1 rounded-full border border-emerald-500/30">
+                                Coba masukkan angka <strong>x</strong>!
+                            </span>
+                        </div>
+
+                        <!-- Kontrol Input x -->
+                        <div class="flex flex-wrap items-center gap-3 mb-6 bg-slate-950/60 p-3.5 rounded-xl border border-emerald-500/20">
+                            <label for="sim-input-x" class="text-sm font-semibold text-slate-200">Bahan Mentah (<span class="math-expr text-cyan-300 font-bold">x</span>):</label>
+                            <input type="number" id="sim-input-x" value="5" min="-99" max="99"
+                                class="w-24 px-3 py-2 rounded-xl bg-slate-900 border border-cyan-400/50 text-center font-math font-bold text-cyan-300 text-lg focus:outline-none focus:ring-2 focus:ring-cyan-400">
+                            
+                            <!-- Preset cepat -->
+                            <div class="flex items-center gap-1.5 text-xs">
+                                <span class="text-slate-400 mr-1">Cepat:</span>
+                                <button onclick="setSimInput(2)" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-math cursor-pointer">x=2</button>
+                                <button onclick="setSimInput(5)" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-math cursor-pointer">x=5</button>
+                                <button onclick="setSimInput(-1)" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-math cursor-pointer">x=-1</button>
+                            </div>
+
+                            <button onclick="runMachineSimulation()" class="ml-auto btn-arcane px-4 py-2 rounded-xl text-sm flex items-center gap-2 cursor-pointer">
+                                <i class="fa-solid fa-play"></i>
+                                <span>Proses Transmutasi</span>
+                            </button>
+                        </div>
+
+                        <!-- Diagram Visual Aliran Mesin -->
+                        <div class="grid grid-cols-1 lg:grid-cols-11 gap-3 items-center text-center">
+                            <!-- Kotak Input x -->
+                            <div class="lg:col-span-2 bg-slate-900/90 border border-cyan-500/40 rounded-2xl p-3">
+                                <div class="text-[11px] uppercase tracking-wider text-cyan-400 font-bold mb-1">Input Awal</div>
+                                <div id="sim-node-x" class="font-math text-xl font-bold text-white">x = 5</div>
+                            </div>
+
+                            <!-- Panah 1 -->
+                            <div class="lg:col-span-1 flex justify-center">
+                                <div id="sim-pipe-1" class="w-1.5 h-6 lg:w-full lg:h-1.5 rounded-full bg-slate-700 transition-all"></div>
+                            </div>
+
+                            <!-- Mesin 1: g(x) = x - 4 -->
+                            <div id="sim-box-g" class="lg:col-span-3 bg-slate-900/95 border-2 border-purple-500/40 rounded-2xl p-3.5 transition-all duration-300">
+                                <div class="text-[11px] uppercase tracking-wider text-purple-300 font-bold">Mesin 1 (Dalam)</div>
+                                <div class="font-math text-sm font-bold text-amber-300 my-1">g(x) = x - 4</div>
+                                <div id="sim-res-g" class="text-xs font-math bg-purple-950/80 text-purple-200 py-1.5 px-2 rounded-lg border border-purple-500/30">
+                                    g(5) = 5 - 4 = 1
+                                </div>
+                            </div>
+
+                            <!-- Panah 2 -->
+                            <div class="lg:col-span-1 flex justify-center">
+                                <div id="sim-pipe-2" class="w-1.5 h-6 lg:w-full lg:h-1.5 rounded-full bg-slate-700 transition-all"></div>
+                            </div>
+
+                            <!-- Mesin 2: f(x) = 2x + 3 -->
+                            <div id="sim-box-f" class="lg:col-span-4 bg-slate-900/95 border-2 border-emerald-500/40 rounded-2xl p-3.5 transition-all duration-300">
+                                <div class="text-[11px] uppercase tracking-wider text-emerald-300 font-bold">Mesin 2 (Luar)</div>
+                                <div class="font-math text-sm font-bold text-amber-300 my-1">f(x) = 2x + 3</div>
+                                <div id="sim-res-f" class="text-xs font-math bg-emerald-950/90 text-emerald-200 py-1.5 px-2 rounded-lg border border-emerald-500/40 font-bold">
+                                    f(1) = 2(1) + 3 = 5
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Kesimpulan Rumus Aljabar Simulasi -->
+                        <div id="sim-summary-text" class="mt-4 text-center text-xs sm:text-sm text-slate-300 bg-slate-900/70 py-2.5 px-4 rounded-xl border border-slate-700/60">
+                            Secara aljabar: <span class="math-expr text-amber-300">(f ∘ g)(x) = 2(x - 4) + 3 = 2x - 5</span>. Saat <span class="math-expr text-cyan-300">x = 5</span>, hasilnya <span class="math-expr text-emerald-300 font-bold">2(5) - 5 = 5</span>!
+                        </div>
+                    </div>
+
+                    <!-- Tombol Lanjut ke Kuis -->
+                    <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+                        <p class="text-xs text-slate-400"><i class="fa-solid fa-circle-info text-amber-400 mr-1"></i> Siap menguji kemampuanmu di Ruang Mesin Transmutasi?</p>
+                        <button onclick="startQuizStage()" class="w-full sm:w-auto btn-arcane py-3.5 px-7 rounded-2xl text-sm sm:text-base flex items-center justify-center gap-3 cursor-pointer">
+                            <span>Masuk Ruang Mesin Ujian</span>
+                            <i class="fa-solid fa-bolt"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =====================================================================
+                 TAHAP 3: RUANG MESIN TRANSMUTASI (GAME KUIS INTERAKTIF)
+            ====================================================================== -->
+            <section id="stage-3" class="stage-section hidden">
+                <div id="quiz-container" class="alchemy-card rounded-3xl p-6 sm:p-8 md:p-10">
+                    <!-- Header Kuis & Progress Kristal -->
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-700/70 pb-5 mb-6">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span id="quiz-level-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-purple-500/20 text-purple-300 border border-purple-500/40">
+                                    Level 1 • Kalibrasi Dasar
+                                </span>
+                                <span id="quiz-counter" class="text-xs font-semibold text-slate-400">Tantangan 1 dari 5</span>
+                            </div>
+                            <h2 class="font-fantasy text-xl sm:text-2xl text-amber-300 mt-2">Ruang Mesin Transmutasi</h2>
+                        </div>
+
+                        <!-- Progress Bar 3 Kristal Energi -->
+                        <div class="bg-slate-950/80 border border-slate-700/80 rounded-2xl px-4 py-3 flex items-center gap-3">
+                            <span class="text-xs font-bold text-slate-300 uppercase tracking-wider">Kristal:</span>
+                            <div class="flex items-center gap-2.5">
+                                <div id="crystal-1" class="w-8 h-8 rounded-xl bg-slate-800 border border-slate-600 flex items-center justify-center text-slate-500 transition-all duration-500" title="Kristal Kalibrasi (Soal 1-2)">
+                                    <i class="fa-solid fa-gem text-sm"></i>
+                                </div>
+                                <div id="crystal-2" class="w-8 h-8 rounded-xl bg-slate-800 border border-slate-600 flex items-center justify-center text-slate-500 transition-all duration-500" title="Kristal Paradoks (Soal 3-4)">
+                                    <i class="fa-solid fa-gem text-sm"></i>
+                                </div>
+                                <div id="crystal-3" class="w-8 h-8 rounded-xl bg-slate-800 border border-slate-600 flex items-center justify-center text-slate-500 transition-all duration-500" title="Kristal Agung (Boss Soal 5)">
+                                    <i class="fa-solid fa-gem text-sm"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Progress Bar Linear -->
+                    <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden mb-6">
+                        <div id="quiz-progress-bar" class="h-full bg-gradient-to-r from-emerald-400 to-amber-400 transition-all duration-500" style="width: 20%;"></div>
+                    </div>
+
+                    <!-- Area Pertanyaan -->
+                    <div id="quiz-active-area">
+                        <div class="bg-slate-950/75 border border-amber-500/25 rounded-2xl p-5 sm:p-6 mb-6">
+                            <p id="quiz-question-text" class="text-base sm:text-lg text-slate-100 leading-relaxed font-medium">
+                                Memuat pertanyaan...
+                            </p>
+                        </div>
+
+                        <!-- Pilihan Jawaban -->
+                        <div id="quiz-options-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mb-6">
+                            <!-- Opsi dirender dinamis via JS -->
+                        </div>
+
+                        <!-- Kotak Pembahasan Langkah Demi Langkah (Muncul setelah menjawab) -->
+                        <div id="quiz-feedback-box" class="hidden rounded-2xl p-5 mb-6 border transition-all">
+                            <div class="flex items-start gap-3.5">
+                                <div id="feedback-icon-wrap" class="w-10 h-10 rounded-xl flex-shrink-0 flex items-center justify-center text-lg">
+                                    <i id="feedback-icon" class="fa-solid fa-check"></i>
+                                </div>
+                                <div class="flex-grow">
+                                    <h4 id="feedback-title" class="font-bold text-base mb-1">Transmutasi Berhasil!</h4>
+                                    <div id="feedback-explanation" class="text-sm text-slate-200 leading-relaxed space-y-1">
+                                        <!-- Pembahasan langkah demi langkah -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Tombol Lanjut Soal Berikutnya -->
+                        <div class="flex justify-end">
+                            <button id="btn-next-question" onclick="nextQuestion()" class="hidden btn-arcane py-3.5 px-7 rounded-2xl text-sm sm:text-base flex items-center gap-2.5 cursor-pointer">
+                                <span id="btn-next-question-text">Lanjut Tantangan Berikutnya</span>
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- ==================== LAYAR GAME OVER (JIKA NYAWA = 0) ==================== -->
+                    <div id="quiz-gameover-area" class="hidden text-center py-8">
+                        <div class="w-20 h-20 mx-auto mb-5 rounded-3xl bg-rose-500/20 border border-rose-500/50 flex items-center justify-center text-rose-400 text-4xl animate-bounce">
+                            <i class="fa-solid fa-skull-crossbones"></i>
+                        </div>
+                        <h3 class="font-fantasy text-2xl sm:text-3xl text-rose-400 mb-3">Energi Mesin Terkuras!</h3>
+                        <p class="text-slate-300 max-w-md mx-auto text-sm sm:text-base leading-relaxed mb-7">
+                            Ketiga nyawa alkimiamu telah habis akibat kesalahan kalibrasi fungsi. Jangan menyerah, Alkemis! Pelajari kembali gulungan materi atau ulangi tantangan dari awal.
+                        </p>
+                        <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+                            <button onclick="goToStage(2)" class="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 font-bold text-sm flex items-center justify-center gap-2 cursor-pointer">
+                                <i class="fa-solid fa-book-open"></i>
+                                <span>Baca Ulang Materi</span>
+                            </button>
+                            <button onclick="retryQuiz()" class="w-full sm:w-auto btn-arcane px-7 py-3.5 rounded-2xl font-bold text-sm flex items-center justify-center gap-2 cursor-pointer">
+                                <i class="fa-solid fa-rotate-right"></i>
+                                <span>Ulangi Tantangan</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =====================================================================
+                 TAHAP 4: PORTAL KEPULANGAN (REFLEKSI & SERTIFIKAT KELULUSAN)
+            ====================================================================== -->
+            <section id="stage-4" class="stage-section hidden">
+                <div class="alchemy-card rounded-3xl p-6 sm:p-8 md:p-10">
+                    <!-- Header Tahap 4 -->
+                    <div class="text-center border-b border-slate-700/70 pb-6 mb-7">
+                        <span class="inline-block px-3.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-xs font-bold uppercase tracking-wider mb-2">
+                            Tahap 4 • Portal Kepulangan Terbuka
+                        </span>
+                        <h2 class="font-fantasy text-2xl sm:text-4xl text-amber-300">Log Refleksi & Kelulusan Alkemis</h2>
+                        <p class="text-sm text-slate-300 mt-2">Lengkapi Buku Log Alkemis di bawah ini untuk mencetak Sertifikat Kelulusanmu!</p>
+                    </div>
+
+                    <!-- Ringkasan Pencapaian Sementara -->
+                    <div class="grid grid-cols-3 gap-3 sm:gap-4 mb-8">
+                        <div class="bg-slate-900/80 border border-emerald-500/30 rounded-2xl p-4 text-center">
+                            <div class="text-xs text-slate-400 mb-1">Skor Energi</div>
+                            <div id="summary-score" class="font-math text-xl sm:text-2xl font-bold text-emerald-400">500</div>
+                        </div>
+                        <div class="bg-slate-900/80 border border-purple-500/30 rounded-2xl p-4 text-center">
+                            <div class="text-xs text-slate-400 mb-1">Kristal Energi</div>
+                            <div id="summary-crystals" class="font-math text-xl sm:text-2xl font-bold text-purple-300">3 / 3</div>
+                        </div>
+                        <div class="bg-slate-900/80 border border-rose-500/30 rounded-2xl p-4 text-center">
+                            <div class="text-xs text-slate-400 mb-1">Sisa Nyawa</div>
+                            <div id="summary-hearts" class="font-math text-xl sm:text-2xl font-bold text-rose-400">3 / 3</div>
+                        </div>
+                    </div>
+
+                    <!-- ==================== FORM REFLEKSI INTERAKTIF ==================== -->
+                    <form id="reflection-form" onsubmit="submitReflection(event)" class="space-y-6">
+                        <!-- 1. Rating Bintang Pemahaman -->
+                        <div class="bg-slate-950/60 border border-slate-700/70 rounded-2xl p-5">
+                            <label class="block text-sm font-bold text-amber-300 mb-2">
+                                1. Seberapa yakin kamu memahami materi Fungsi Komposisi setelah ekspedisi ini?
+                            </label>
+                            <div class="flex items-center gap-2 sm:gap-3 my-2" id="star-rating-group">
+                                <button type="button" onclick="setRating(1)" class="star-btn text-2xl sm:text-3xl text-slate-600 hover:scale-110 transition cursor-pointer" data-val="1"><i class="fa-solid fa-star"></i></button>
+                                <button type="button" onclick="setRating(2)" class="star-btn text-2xl sm:text-3xl text-slate-600 hover:scale-110 transition cursor-pointer" data-val="2"><i class="fa-solid fa-star"></i></button>
+                                <button type="button" onclick="setRating(3)" class="star-btn text-2xl sm:text-3xl text-slate-600 hover:scale-110 transition cursor-pointer" data-val="3"><i class="fa-solid fa-star"></i></button>
+                                <button type="button" onclick="setRating(4)" class="star-btn text-2xl sm:text-3xl text-slate-600 hover:scale-110 transition cursor-pointer" data-val="4"><i class="fa-solid fa-star"></i></button>
+                                <button type="button" onclick="setRating(5)" class="star-btn text-2xl sm:text-3xl text-slate-600 hover:scale-110 transition cursor-pointer" data-val="5"><i class="fa-solid fa-star"></i></button>
+                                <span id="rating-label" class="ml-2 text-xs sm:text-sm font-semibold text-emerald-400">Pilih Bintang (1-5)</span>
+                            </div>
+                        </div>
+
+                        <!-- 2. Pilihan Bagian Paling Menarik / Menantang -->
+                        <div class="bg-slate-950/60 border border-slate-700/70 rounded-2xl p-5">
+                            <label for="ref-favorite" class="block text-sm font-bold text-amber-300 mb-2">
+                                2. Bagian mana dari ekspedisi yang paling berkesan atau menantang bagimu?
+                            </label>
+                            <select id="ref-favorite" class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-600 text-slate-100 text-sm focus:outline-none focus:border-emerald-400">
+                                <option value="Simulasi Mesin Berantai (f ∘ g)(x) di Perpustakaan">Simulasi Mesin Berantai (f ∘ g)(x) di Perpustakaan</option>
+                                <option value="Menentukan rumus fungsi komposisi aljabar (Level 1)">Menentukan rumus fungsi komposisi aljabar (Level 1)</option>
+                                <option value="Mencari fungsi komponen yang hilang g(x) (Level 2)">Mencari fungsi komponen yang hilang g(x) (Level 2)</option>
+                                <option value="Studi Kasus Pabrik Kertas Pulau Fungsi (Boss Battle)">Studi Kasus Pabrik Kertas Pulau Fungsi (Boss Battle)</option>
+                            </select>
+                        </div>
+
+                        <!-- 3. Isian Singkat Contoh Kehidupan Nyata -->
+                        <div class="bg-slate-950/60 border border-slate-700/70 rounded-2xl p-5">
+                            <label for="ref-realworld" class="block text-sm font-bold text-amber-300 mb-2">
+                                3. Tuliskan 1 contoh proses berurutan di kehidupan sehari-hari yang menerapkan konsep fungsi komposisi:
+                            </label>
+                            <textarea id="ref-realworld" rows="3" required placeholder="Contoh: Proses pembuatan kopi (biji kopi digiling menjadi bubuk, lalu diseduh menjadi minuman) atau perhitungan diskon ganda di toko..."
+                                class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-600 text-slate-100 placeholder-slate-500 text-sm focus:outline-none focus:border-emerald-400"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full btn-arcane py-4 px-6 rounded-2xl text-base font-bold flex items-center justify-center gap-3 cursor-pointer">
+                            <i class="fa-solid fa-award text-xl"></i>
+                            <span>Terbitkan Sertifikat Alkemis</span>
+                        </button>
+                    </form>
+
+                    <!-- ==================== SERTIFIKAT KELULUSAN ALKEMIS (MUNCUL SETELAH SUBMIT) ==================== -->
+                    <div id="certificate-area" class="hidden space-y-6">
+                        <div id="certificate-card" class="relative rounded-3xl p-6 sm:p-8 bg-gradient-to-br from-slate-900 via-arcane-900 to-emerald-950 border-2 border-amber-400/70 shadow-[0_0_40px_rgba(245,158,11,0.2)] overflow-hidden text-center">
+                            <!-- Sudut Dekoratif -->
+                            <div class="absolute top-3 left-3 w-8 h-8 border-t-2 border-l-2 border-amber-400 rounded-tl-xl"></div>
+                            <div class="absolute top-3 right-3 w-8 h-8 border-t-2 border-r-2 border-amber-400 rounded-tr-xl"></div>
+                            <div class="absolute bottom-3 left-3 w-8 h-8 border-b-2 border-l-2 border-amber-400 rounded-bl-xl"></div>
+                            <div class="absolute bottom-3 right-3 w-8 h-8 border-b-2 border-r-2 border-amber-400 rounded-br-xl"></div>
+
+                            <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-amber-500/20 border border-amber-400 text-amber-300 text-3xl mb-3">
+                                <i class="fa-solid fa-medal"></i>
+                            </div>
+
+                            <div class="text-xs uppercase tracking-[0.25em] text-emerald-400 font-bold">Sertifikat Kelulusan Ekspedisi</div>
+                            <h3 class="font-fantasy text-xl sm:text-3xl text-amber-300 mt-1 mb-4">Master Alkemis Fungsi</h3>
+
+                            <p class="text-xs sm:text-sm text-slate-300">Diberikan kepada:</p>
+                            <div id="cert-player-name" class="text-2xl sm:text-3xl font-bold text-white my-2 underline decoration-amber-400/60 underline-offset-8">
+                                Nama Siswa
+                            </div>
+
+                            <p class="text-xs sm:text-sm text-slate-300 max-w-lg mx-auto mt-4 leading-relaxed">
+                                Telah berhasil menaklukkan tantangan <strong class="text-amber-200">Mesin Transmutasi Agung</strong> dan menguasai kompetensi <strong class="text-emerald-300">Fungsi Komposisi (Matematika Kelas XI)</strong>.
+                            </p>
+
+                            <!-- Detail Statistik pada Sertifikat -->
+                            <div class="grid grid-cols-3 gap-2 max-w-md mx-auto my-5 bg-slate-950/70 border border-amber-500/30 rounded-2xl p-3">
+                                <div>
+                                    <div class="text-[11px] text-slate-400">Skor Akhir</div>
+                                    <div id="cert-score" class="font-math font-bold text-emerald-400 text-base sm:text-lg">500</div>
+                                </div>
+                                <div class="border-x border-slate-800">
+                                    <div class="text-[11px] text-slate-400">Kristal</div>
+                                    <div id="cert-crystals" class="font-math font-bold text-purple-300 text-base sm:text-lg">3/3</div>
+                                </div>
+                                <div>
+                                    <div class="text-[11px] text-slate-400">Pemahaman</div>
+                                    <div id="cert-rating" class="font-math font-bold text-amber-400 text-base sm:text-lg">5/5 ★</div>
+                                </div>
+                            </div>
+
+                            <!-- Ringkasan Refleksi Siswa -->
+                            <div class="text-left bg-slate-950/60 border border-slate-700/70 rounded-2xl p-4 max-w-lg mx-auto text-xs space-y-1.5">
+                                <div><span class="text-amber-400 font-semibold">Bagian Berkesan:</span> <span id="cert-fav" class="text-slate-200">-</span></div>
+                                <div><span class="text-emerald-400 font-semibold">Contoh Kontekstual:</span> <span id="cert-example" class="text-slate-200 italic">-</span></div>
+                            </div>
+
+                            <div class="mt-5 text-[11px] text-slate-400 font-math" id="cert-date">
+                                Diterbitkan di Pulau Fungsi
+                            </div>
+                        </div>
+
+                        <!-- Tombol Aksi Akhir -->
+                        <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+                            <button onclick="copyReflectionSummary()" class="w-full sm:w-auto btn-emerald py-3.5 px-6 rounded-2xl text-sm flex items-center justify-center gap-2 cursor-pointer">
+                                <i class="fa-solid fa-copy"></i>
+                                <span>Salin Ringkasan Refleksi (Untuk Guru)</span>
+                            </button>
+                            <button onclick="resetFullGame()" class="w-full sm:w-auto py-3.5 px-6 rounded-2xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 font-bold text-sm flex items-center justify-center gap-2 cursor-pointer">
+                                <i class="fa-solid fa-rotate-left"></i>
+                                <span>Main Lagi</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Footer Singkat -->
+    <footer class="text-center py-4 px-4 text-xs text-slate-500">
+        Ekspedisi Mesin Alkimia • Media Pembelajaran Interaktif Fungsi Komposisi Kelas XI
+    </footer>
+
+    <!-- ==================== LOGIKA JAVASCRIPT & WEB AUDIO API ==================== -->
+    <script>
+        /* =========================================================================
+           1. STATE MANAGEMENT GAME
+        ========================================================================= */
+        const gameState = {
+            playerName: '',
+            currentStage: 0,
+            score: 0,
+            hearts: 3,
+            crystals: 0,
+            currentQuestionIndex: 0,
+            questionAnswered: false,
+            audioEnabled: true,
+            rating: 0,
+            favoritePart: '',
+            realWorldExample: ''
+        };
+
+        /* =========================================================================
+           2. BANK SOAL KUIS INTERAKTIF (5 SOAL BERTAHAP)
+        ========================================================================= */
+        const quizQuestions = [
+            {
+                id: 1,
+                levelBadge: "Level 1 • Kalibrasi Dasar",
+                type: "Pilihan Ganda",
+                question: `Diketahui mesin fungsi <span class="math-expr text-amber-300 font-bold">f(x) = 2x + 3</span> dan mesin <span class="math-expr text-purple-300 font-bold">g(x) = x - 4</span>.<br>Jika bahan mentah <span class="math-expr text-cyan-300 font-bold">x = 5</span> dimasukkan ke rangkaian <span class="math-expr text-emerald-300 font-bold">(f ∘ g)(5)</span>, berapakah hasil akhirnya?`,
+                options: ["9", "5", "13", "1"],
+                correctIndex: 1, // Jawaban: 5
+                explanation: `
+                    <p><strong>Langkah 1:</strong> Kerjakan fungsi yang paling dekat dengan <span class="math-expr">x</span>, yaitu <span class="math-expr text-purple-300">g(5)</span>:</p>
+                    <p class="math-expr pl-3 text-slate-300">g(5) = 5 - 4 = 1</p>
+                    <p><strong>Langkah 2:</strong> Masukkan hasil <span class="math-expr">1</span> ke dalam mesin <span class="math-expr text-amber-300">f(x)</span>:</p>
+                    <p class="math-expr pl-3 text-emerald-300 font-bold">f(g(5)) = f(1) = 2(1) + 3 = 5</p>
+                `,
+                crystalUnlock: 0
+            },
+            {
+                id: 2,
+                levelBadge: "Level 1 • Kalibrasi Dasar",
+                type: "Pilihan Ganda",
+                question: `Jika diketahui <span class="math-expr text-amber-300 font-bold">f(x) = x<sup>2</sup> + 1</span> dan <span class="math-expr text-purple-300 font-bold">g(x) = 3x</span>, tentukan rumus fungsi komposisi <span class="math-expr text-emerald-300 font-bold">(g ∘ f)(x)</span>!`,
+                options: [
+                    "3x<sup>2</sup> + 3",
+                    "9x<sup>2</sup> + 1",
+                    "3x<sup>2</sup> + 1",
+                    "9x<sup>2</sup> + 3"
+                ],
+                correctIndex: 0, // Jawaban: 3x^2 + 3
+                explanation: `
+                    <p><strong>Langkah 1:</strong> Ubah notasi menjadi <span class="math-expr">(g ∘ f)(x) = g(f(x))</span>.</p>
+                    <p><strong>Langkah 2:</strong> Substitusikan <span class="math-expr text-amber-300">f(x) = x<sup>2</sup> + 1</span> ke dalam variabel <span class="math-expr">x</span> pada fungsi <span class="math-expr text-purple-300">g(x) = 3x</span>:</p>
+                    <p class="math-expr pl-3 text-emerald-300 font-bold">g(x<sup>2</sup> + 1) = 3(x<sup>2</sup> + 1) = 3x<sup>2</sup> + 3</p>
+                `,
+                crystalUnlock: 1 // Membuka Kristal ke-1 setelah Level 1 selesai
+            },
+            {
+                id: 3,
+                levelBadge: "Level 2 • Jembatan Paradoks",
+                type: "Benar / Salah",
+                question: `Uji Hukum Mesin Alkimia:<br><em class="text-amber-200">"Untuk sembarang fungsi f(x) dan g(x), hasil komposisi (f ∘ g)(x) akan selalu sama dengan (g ∘ f)(x)."</em>`,
+                options: ["Benar", "Salah"],
+                correctIndex: 1, // Jawaban: Salah
+                explanation: `
+                    <p><strong>Pernyataan tersebut SALAH.</strong></p>
+                    <p>Operasi fungsi komposisi <strong>tidak bersifat komutatif</strong> (<span class="math-expr text-rose-300">(f ∘ g)(x) ≠ (g ∘ f)(x)</span>). Urutan pemrosesan fungsi sangat memengaruhi hasil akhir, kecuali pada kasus fungsi khusus seperti fungsi invers.</p>
+                `,
+                crystalUnlock: 0
+            },
+            {
+                id: 4,
+                levelBadge: "Level 2 • Jembatan Paradoks",
+                type: "Pilihan Ganda",
+                question: `Sebuah rangkaian mesin menghasilkan <span class="math-expr text-emerald-300 font-bold">(f ∘ g)(x) = 6x + 5</span>. Jika diketahui mesin luar <span class="math-expr text-amber-300 font-bold">f(x) = 2x - 1</span>, tentukan rumus mesin dalam <span class="math-expr text-purple-300 font-bold">g(x)</span>!`,
+                options: ["3x + 3", "3x + 2", "12x + 9", "3x - 3"],
+                correctIndex: 0, // Jawaban: 3x + 3
+                explanation: `
+                    <p><strong>Langkah 1:</strong> Gunakan definisi <span class="math-expr">f(g(x)) = 6x + 5</span>.</p>
+                    <p><strong>Langkah 2:</strong> Karena <span class="math-expr">f(x) = 2x - 1</span>, maka <span class="math-expr">f(g(x)) = 2·g(x) - 1</span>:</p>
+                    <p class="math-expr pl-3 text-slate-300">2·g(x) - 1 = 6x + 5</p>
+                    <p class="math-expr pl-3 text-slate-300">2·g(x) = 6x + 6</p>
+                    <p class="math-expr pl-3 text-emerald-300 font-bold">g(x) = (6x + 6) / 2 = 3x + 3</p>
+                `,
+                crystalUnlock: 2 // Membuka Kristal ke-2 setelah Level 2 selesai
+            },
+            {
+                id: 5,
+                levelBadge: "Level 3 • Boss Battle: Pabrik Kertas",
+                type: "Studi Kasus Kontekstual",
+                question: `Pembuatan kertas di Pulau Fungsi melalui dua tahap:<br>
+                • <strong>Tahap I (Pencacah):</strong> <span class="math-expr text-purple-300 font-bold">m(x) = 0,8x - 2</span> (mengubah <span class="math-expr">x</span> ton kayu menjadi bahan setengah jadi).<br>
+                • <strong>Tahap II (Pencetak):</strong> <span class="math-expr text-amber-300 font-bold">p(m) = 5m<sup>2</sup> + 10</span> (menghasilkan rim kertas).<br>
+                Jika tersedia <span class="math-expr text-cyan-300 font-bold">x = 10 ton</span> kayu, berapa rim kertas yang dihasilkan?`,
+                options: ["190 rim", "180 rim", "150 rim", "210 rim"],
+                correctIndex: 0, // Jawaban: 190 rim
+                explanation: `
+                    <p><strong>Langkah 1 (Tahap I - Pencacah):</strong> Hitung bahan setengah jadi untuk <span class="math-expr">x = 10</span>:</p>
+                    <p class="math-expr pl-3 text-slate-300">m(10) = 0,8(10) - 2 = 8 - 2 = 6 ton</p>
+                    <p><strong>Langkah 2 (Tahap II - Pencetak):</strong> Masukkan <span class="math-expr">m = 6</span> ke fungsi <span class="math-expr">p(m)</span>:</p>
+                    <p class="math-expr pl-3 text-emerald-300 font-bold">p(6) = 5(6)<sup>2</sup> + 10 = 5(36) + 10 = 180 + 10 = 190 rim</p>
+                `,
+                crystalUnlock: 3 // Membuka Kristal ke-3 (Terakhir)
+            }
+        ];
+
+        /* =========================================================================
+           3. EFEK SUARA RINGAN BERBASIS WEB AUDIO API (TANPA FILE EKSTERNAL)
+        ========================================================================= */
+        let audioCtx = null;
+
+        function initAudioContext() {
+            if (!audioCtx) {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                if (AudioContextClass) {
+                    audioCtx = new AudioContextClass();
+                }
+            }
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function playSound(type) {
+            if (!gameState.audioEnabled) return;
+            try {
+                initAudioContext();
+                if (!audioCtx) return;
+
+                const now = audioCtx.currentTime;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                if (type === 'click') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(520, now);
+                    osc.frequency.exponentialRampToValueAtTime(780, now + 0.08);
+                    gain.gain.setValueAtTime(0.12, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+                    osc.start(now);
+                    osc.stop(now + 0.09);
+                } else if (type === 'correct') {
+                    // Arpeggio ceria alkimia
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(523.25, now);       // C5
+                    osc.frequency.setValueAtTime(659.25, now + 0.1); // E5
+                    osc.frequency.setValueAtTime(783.99, now + 0.2); // G5
+                    osc.frequency.setValueAtTime(1046.5, now + 0.3); // C6
+                    gain.gain.setValueAtTime(0.18, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.55);
+                    osc.start(now);
+                    osc.stop(now + 0.55);
+                } else if (type === 'wrong') {
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(220, now);
+                    osc.frequency.linearRampToValueAtTime(140, now + 0.32);
+                    gain.gain.setValueAtTime(0.15, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+                    osc.start(now);
+                    osc.stop(now + 0.35);
+                } else if (type === 'crystal') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(880, now);
+                    osc.frequency.exponentialRampToValueAtTime(1760, now + 0.4);
+                    gain.gain.setValueAtTime(0.15, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
+                    osc.start(now);
+                    osc.stop(now + 0.45);
+                }
+            } catch (e) {
+                // Abaikan jika browser memblokir audio
+            }
+        }
+
+        function toggleAudio() {
+            gameState.audioEnabled = !gameState.audioEnabled;
+            const icon = document.getElementById('audio-icon');
+            if (gameState.audioEnabled) {
+                icon.className = 'fa-solid fa-volume-high text-sm';
+                playSound('click');
+                showToast('Efek suara diaktifkan', 'fa-volume-high');
+            } else {
+                icon.className = 'fa-solid fa-volume-xmark text-sm text-slate-500';
+                showToast('Efek suara dimatikan', 'fa-volume-xmark');
+            }
+        }
+
+        /* =========================================================================
+           4. SISTEM NOTIFIKASI TOAST (PENGGANTI ALERT)
+        ========================================================================= */
+        let toastTimeout = null;
+        function showToast(message, iconClass = 'fa-sparkles') {
+            const toastBox = document.getElementById('toast-box');
+            const toastMsg = document.getElementById('toast-message');
+            const toastIcon = document.getElementById('toast-icon');
+
+            toastMsg.textContent = message;
+            toastIcon.className = `fa-solid ${iconClass} text-amber-400 text-lg`;
+
+            toastBox.classList.remove('translate-y-24', 'opacity-0');
+            toastBox.classList.add('translate-y-0', 'opacity-100');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toastBox.classList.add('translate-y-24', 'opacity-0');
+                toastBox.classList.remove('translate-y-0', 'opacity-100');
+            }, 3000);
+        }
+
+        /* =========================================================================
+           5. NAVIGASI ANTAR TAHAP (SPA STAGE CONTROLLER)
+        ========================================================================= */
+        function goToStage(stageNum) {
+            playSound('click');
+            gameState.currentStage = stageNum;
+
+            // Sembunyikan semua section
+            for (let i = 0; i <= 4; i++) {
+                const sec = document.getElementById(`stage-${i}`);
+                if (sec) sec.classList.add('hidden');
+            }
+
+            // Tampilkan stage target
+            const targetSec = document.getElementById(`stage-${stageNum}`);
+            if (targetSec) {
+                targetSec.classList.remove('hidden');
+            }
+
+            // Atur visibilitas HUD
+            const hud = document.getElementById('game-hud');
+            if (stageNum === 0) {
+                hud.classList.add('hidden');
+            } else {
+                hud.classList.remove('hidden');
+                updateNavBreadcrumb(stageNum);
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function updateNavBreadcrumb(activeStage) {
+            for (let i = 1; i <= 4; i++) {
+                const pill = document.getElementById(`nav-step-${i}`);
+                if (!pill) continue;
+                if (i === activeStage) {
+                    pill.className = 'px-2.5 py-1 rounded-lg bg-amber-500/25 text-amber-300 border border-amber-400/60 font-bold';
+                } else if (i < activeStage) {
+                    pill.className = 'px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-300 border border-emerald-500/30';
+                } else {
+                    pill.className = 'px-2.5 py-1 rounded-lg bg-slate-800/70 text-slate-400 border border-slate-700';
+                }
+            }
+        }
+
+        function updateHUDStats() {
+            document.getElementById('hud-score').textContent = gameState.score;
+
+            // Render ikon hati (nyawa)
+            const heartsContainer = document.getElementById('hud-hearts');
+            let heartsHTML = '';
+            for (let i = 1; i <= 3; i++) {
+                if (i <= gameState.hearts) {
+                    heartsHTML += `<i class="fa-solid fa-heart text-rose-500 text-sm transition-transform scale-100"></i>`;
+                } else {
+                    heartsHTML += `<i class="fa-regular fa-heart text-slate-600 text-sm"></i>`;
+                }
+            }
+            heartsContainer.innerHTML = heartsHTML;
+        }
+
+        /* =========================================================================
+           6. LOGIKA LAYAR PEMBUKA (START SCREEN)
+        ========================================================================= */
+        function startExpedition() {
+            const nameInput = document.getElementById('input-player-name').value.trim();
+            if (!nameInput) {
+                showToast('Tuliskan nama Alkemismu terlebih dahulu!', 'fa-triangle-exclamation');
+                document.getElementById('input-player-name').focus();
+                return;
+            }
+
+            gameState.playerName = nameInput;
+            document.getElementById('hud-player-name').textContent = nameInput;
+            document.getElementById('welcome-player-span').textContent = nameInput;
+
+            goToStage(1);
+            showToast(`Selamat datang di Pulau Fungsi, ${nameInput}!`, 'fa-hat-wizard');
+        }
+
+        // Izinkan tekan Enter pada input nama
+        document.getElementById('input-player-name').addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') startExpedition();
+        });
+
+        /* =========================================================================
+           7. LOGIKA TAHAP 2: GULUNGAN MATERI & SIMULASI MESIN INTERAKTIF
+        ========================================================================= */
+        function selectScroll(scrollNum) {
+            playSound('click');
+            for (let i = 1; i <= 3; i++) {
+                const tab = document.getElementById(`tab-scroll-${i}`);
+                const content = document.getElementById(`scroll-content-${i}`);
+
+                if (i === scrollNum) {
+                    tab.className = 'py-3 px-2 sm:px-4 rounded-2xl font-bold text-xs sm:text-sm border transition flex items-center justify-center gap-2 bg-amber-500/20 border-amber-400 text-amber-300 cursor-pointer';
+                    content.classList.remove('hidden');
+                } else {
+                    tab.className = 'py-3 px-2 sm:px-4 rounded-2xl font-bold text-xs sm:text-sm border transition flex items-center justify-center gap-2 bg-slate-900/70 border-slate-700 text-slate-400 hover:text-slate-200 cursor-pointer';
+                    content.classList.add('hidden');
+                }
+            }
+        }
+
+        function setSimInput(val) {
+            document.getElementById('sim-input-x').value = val;
+            runMachineSimulation();
+        }
+
+        function runMachineSimulation() {
+            playSound('click');
+            const inputEl = document.getElementById('sim-input-x');
+            let xVal = parseFloat(inputEl.value);
+            if (isNaN(xVal)) {
+                xVal = 5;
+                inputEl.value = 5;
+            }
+
+            // Perhitungan mesin: g(x) = x - 4, lalu f(x) = 2x + 3
+            const gOut = xVal - 4;
+            const fOut = (2 * gOut) + 3;
+
+            const nodeX = document.getElementById('sim-node-x');
+            const pipe1 = document.getElementById('sim-pipe-1');
+            const boxG = document.getElementById('sim-box-g');
+            const resG = document.getElementById('sim-res-g');
+            const pipe2 = document.getElementById('sim-pipe-2');
+            const boxF = document.getElementById('sim-box-f');
+            const resF = document.getElementById('sim-res-f');
+            const summary = document.getElementById('sim-summary-text');
+
+            // Reset efek visual animasi
+            pipe1.classList.remove('pipe-flow');
+            pipe2.classList.remove('pipe-flow');
+            boxG.classList.remove('ring-4', 'ring-purple-400/50', 'scale-105');
+            boxF.classList.remove('ring-4', 'ring-emerald-400/50', 'scale-105');
+
+            // Tahap 0: Set Input
+            nodeX.textContent = `x = ${xVal}`;
+            resG.textContent = 'Memproses...';
+            resF.textContent = 'Menunggu g(x)...';
+
+            // Tahap 1: Aliran ke Mesin g(x)
+            setTimeout(() => {
+                pipe1.classList.add('pipe-flow');
+                boxG.classList.add('ring-4', 'ring-purple-400/50', 'scale-105');
+                resG.textContent = `g(${xVal}) = ${xVal} - 4 = ${gOut}`;
+            }, 180);
+
+            // Tahap 2: Aliran dari g(x) ke Mesin f(x)
+            setTimeout(() => {
+                boxG.classList.remove('ring-4', 'ring-purple-400/50', 'scale-105');
+                pipe2.classList.add('pipe-flow');
+                boxF.classList.add('ring-4', 'ring-emerald-400/50', 'scale-105');
+                resF.textContent = `f(${gOut}) = 2(${gOut}) + 3 = ${fOut}`;
+                summary.innerHTML = `Secara aljabar: <span class="math-expr text-amber-300">(f ∘ g)(x) = 2(x - 4) + 3 = 2x - 5</span>. Saat <span class="math-expr text-cyan-300">x = ${xVal}</span>, hasilnya <span class="math-expr text-emerald-300 font-bold">2(${xVal}) - 5 = ${fOut}</span>!`;
+                playSound('correct');
+            }, 650);
+
+            // Bersihkan highlight akhir
+            setTimeout(() => {
+                boxF.classList.remove('ring-4', 'ring-emerald-400/50', 'scale-105');
+            }, 1300);
+        }
+
+        /* =========================================================================
+           8. LOGIKA TAHAP 3: KUIS INTERAKTIF, NYAWA & KRISTAL ENERGI
+        ========================================================================= */
+        function startQuizStage() {
+            // Reset state kuis jika baru mulai
+            gameState.score = 0;
+            gameState.hearts = 3;
+            gameState.crystals = 0;
+            gameState.currentQuestionIndex = 0;
+            updateHUDStats();
+            updateCrystalUI();
+
+            document.getElementById('quiz-active-area').classList.remove('hidden');
+            document.getElementById('quiz-gameover-area').classList.add('hidden');
+
+            goToStage(3);
+            renderQuestion();
+        }
+
+        function retryQuiz() {
+            startQuizStage();
+            showToast('Mesin dikalibrasi ulang! Semangat, Alkemis!', 'fa-rotate-right');
+        }
+
+        function updateCrystalUI() {
+            for (let i = 1; i <= 3; i++) {
+                const el = document.getElementById(`crystal-${i}`);
+                if (!el) continue;
+                if (i <= gameState.crystals) {
+                    el.className = 'w-8 h-8 rounded-xl bg-gradient-to-br from-purple-500 to-emerald-400 border border-white/70 flex items-center justify-center text-white shadow-[0_0_15px_rgba(168,85,247,0.7)] scale-110 transition-all duration-500';
+                } else {
+                    el.className = 'w-8 h-8 rounded-xl bg-slate-800 border border-slate-600 flex items-center justify-center text-slate-500 transition-all duration-500';
+                }
+            }
+        }
+
+        function renderQuestion() {
+            const q = quizQuestions[gameState.currentQuestionIndex];
+            gameState.questionAnswered = false;
+
+            // Update header & progress
+            document.getElementById('quiz-level-badge').textContent = q.levelBadge;
+            document.getElementById('quiz-counter').textContent = `Tantangan ${gameState.currentQuestionIndex + 1} dari ${quizQuestions.length}`;
+            const progressPct = ((gameState.currentQuestionIndex + 1) / quizQuestions.length) * 100;
+            document.getElementById('quiz-progress-bar').style.width = `${progressPct}%`;
+
+            // Tampilkan teks soal
+            document.getElementById('quiz-question-text').innerHTML = q.question;
+
+            // Sembunyikan feedback & tombol lanjut
+            document.getElementById('quiz-feedback-box').classList.add('hidden');
+            document.getElementById('btn-next-question').classList.add('hidden');
+
+            // Render tombol opsi
+            const optionsGrid = document.getElementById('quiz-options-grid');
+            optionsGrid.innerHTML = '';
+            const letters = ['A', 'B', 'C', 'D'];
+
+            q.options.forEach((optText, idx) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.id = `option-btn-${idx}`;
+                btn.onclick = () => handleAnswer(idx);
+                btn.className = 'w-full text-left p-4 rounded-2xl bg-slate-900/85 hover:bg-slate-800 border-2 border-slate-700/80 hover:border-amber-400/60 transition flex items-center gap-3.5 group cursor-pointer';
+                btn.innerHTML = `
+                    <span class="w-9 h-9 rounded-xl bg-slate-800 group-hover:bg-amber-500/20 border border-slate-600 group-hover:border-amber-400 text-amber-300 font-bold flex items-center justify-center flex-shrink-0 transition">
+                        ${letters[idx]}
+                    </span>
+                    <span class="math-expr text-sm sm:text-base font-semibold text-slate-100">${optText}</span>
+                `;
+                optionsGrid.appendChild(btn);
+            });
+        }
+
+        function handleAnswer(selectedIndex) {
+            if (gameState.questionAnswered) return;
+            gameState.questionAnswered = true;
+
+            const q = quizQuestions[gameState.currentQuestionIndex];
+            const isCorrect = selectedIndex === q.correctIndex;
+
+            // Nonaktifkan semua tombol opsi dan beri highlight benar/salah
+            q.options.forEach((_, idx) => {
+                const btn = document.getElementById(`option-btn-${idx}`);
+                btn.disabled = true;
+                btn.classList.remove('hover:bg-slate-800', 'hover:border-amber-400/60', 'cursor-pointer');
+                btn.classList.add('cursor-default');
+
+                if (idx === q.correctIndex) {
+                    btn.className = 'w-full text-left p-4 rounded-2xl bg-emerald-950/90 border-2 border-emerald-400 transition flex items-center gap-3.5 shadow-[0_0_20px_rgba(16,185,129,0.25)]';
+                } else if (idx === selectedIndex && !isCorrect) {
+                    btn.className = 'w-full text-left p-4 rounded-2xl bg-rose-950/90 border-2 border-rose-500 transition flex items-center gap-3.5 animate-shake';
+                } else {
+                    btn.classList.add('opacity-50');
+                }
+            });
+
+            // Konfigurasi Kotak Pembahasan
+            const feedbackBox = document.getElementById('quiz-feedback-box');
+            const feedbackIconWrap = document.getElementById('feedback-icon-wrap');
+            const feedbackIcon = document.getElementById('feedback-icon');
+            const feedbackTitle = document.getElementById('feedback-title');
+            const feedbackExp = document.getElementById('feedback-explanation');
+
+            feedbackBox.classList.remove('hidden', 'bg-emerald-950/60', 'border-emerald-500/50', 'bg-rose-950/60', 'border-rose-500/50');
+
+            if (isCorrect) {
+                playSound('correct');
+                gameState.score += 100;
+
+                // Cek apakah membuka kristal baru
+                let crystalMsg = '';
+                if (q.crystalUnlock > gameState.crystals) {
+                    gameState.crystals = q.crystalUnlock;
+                    updateCrystalUI();
+                    setTimeout(() => playSound('crystal'), 300);
+                    crystalMsg = ` <span class="inline-block ml-1 px-2 py-0.5 rounded-md bg-purple-500/30 border border-purple-400/50 text-purple-200 text-xs font-bold">+1 Kristal Energi!</span>`;
+                }
+
+                feedbackBox.classList.add('bg-emerald-950/60', 'border-emerald-500/50');
+                feedbackIconWrap.className = 'w-10 h-10 rounded-xl flex-shrink-0 flex items-center justify-center text-lg bg-emerald-500/20 text-emerald-400 border border-emerald-400/40';
+                feedbackIcon.className = 'fa-solid fa-check';
+                feedbackTitle.className = 'font-bold text-base mb-1 text-emerald-300';
+                feedbackTitle.innerHTML = `Transmutasi Tepat! (+100 Energi)${crystalMsg}`;
+            } else {
+                playSound('wrong');
+                gameState.hearts = Math.max(0, gameState.hearts - 1);
+
+                feedbackBox.classList.add('bg-rose-950/60', 'border-rose-500/50');
+                feedbackIconWrap.className = 'w-10 h-10 rounded-xl flex-shrink-0 flex items-center justify-center text-lg bg-rose-500/20 text-rose-400 border border-rose-400/40';
+                feedbackIcon.className = 'fa-solid fa-xmark';
+                feedbackTitle.className = 'font-bold text-base mb-1 text-rose-300';
+                feedbackTitle.textContent = 'Kalibrasi Melenceng! (-1 Nyawa)';
+            }
+
+            feedbackExp.innerHTML = q.explanation;
+            updateHUDStats();
+
+            // Cek kondisi Game Over atau Lanjut
+            const nextBtn = document.getElementById('btn-next-question');
+            const nextBtnText = document.getElementById('btn-next-question-text');
+
+            if (gameState.hearts === 0) {
+                nextBtnText.textContent = 'Lihat Status Mesin';
+                nextBtn.onclick = () => {
+                    document.getElementById('quiz-active-area').classList.add('hidden');
+                    document.getElementById('quiz-gameover-area').classList.remove('hidden');
+                };
+            } else if (gameState.currentQuestionIndex === quizQuestions.length - 1) {
+                // Pastikan semua 3 kristal menyala jika menyelesaikan boss battle
+                if (gameState.crystals < 3) {
+                    gameState.crystals = 3;
+                    updateCrystalUI();
+                }
+                nextBtnText.textContent = 'Aktifkan Portal Kepulangan';
+                nextBtn.onclick = () => openPortalStage();
+            } else {
+                nextBtnText.textContent = 'Lanjut Tantangan Berikutnya';
+                nextBtn.onclick = () => nextQuestion();
+            }
+
+            nextBtn.classList.remove('hidden');
+        }
+
+        function nextQuestion() {
+            playSound('click');
+            gameState.currentQuestionIndex++;
+            renderQuestion();
+        }
+
+        /* =========================================================================
+           9. LOGIKA TAHAP 4: PORTAL KEPULANGAN, REFLEKSI & SERTIFIKAT
+        ========================================================================= */
+        function openPortalStage() {
+            document.getElementById('summary-score').textContent = gameState.score;
+            document.getElementById('summary-crystals').textContent = `${gameState.crystals} / 3`;
+            document.getElementById('summary-hearts').textContent = `${gameState.hearts} / 3`;
+
+            // Reset tampilan form & sertifikat
+            document.getElementById('reflection-form').classList.remove('hidden');
+            document.getElementById('certificate-area').classList.add('hidden');
+
+            goToStage(4);
+            playSound('crystal');
+        }
+
+        function setRating(val) {
+            playSound('click');
+            gameState.rating = val;
+            const labels = [
+                '',
+                '1/5 - Masih perlu banyak berlatih',
+                '2/5 - Mulai paham dasar-dasarnya',
+                '3/5 - Cukup paham konsep komposisi',
+                '4/5 - Paham dan siap mengerjakan soal',
+                '5/5 - Sangat menguasai (Master Alkemis!)'
+            ];
+            document.getElementById('rating-label').textContent = labels[val];
+
+            const stars = document.querySelectorAll('.star-btn');
+            stars.forEach(star => {
+                const starVal = parseInt(star.getAttribute('data-val'));
+                if (starVal <= val) {
+                    star.classList.remove('text-slate-600');
+                    star.classList.add('text-amber-400');
+                } else {
+                    star.classList.remove('text-amber-400');
+                    star.classList.add('text-slate-600');
+                }
+            });
+        }
+
+        function submitReflection(event) {
+            event.preventDefault();
+
+            if (gameState.rating === 0) {
+                showToast('Pilih rating bintang pemahamanmu terlebih dahulu (1-5)!', 'fa-star');
+                return;
+            }
+
+            const favPart = document.getElementById('ref-favorite').value;
+            const realExample = document.getElementById('ref-realworld').value.trim();
+
+            if (!realExample) {
+                showToast('Tuliskan contoh fungsi komposisi di kehidupan nyata!', 'fa-pen');
+                return;
+            }
+
+            gameState.favoritePart = favPart;
+            gameState.realWorldExample = realExample;
+
+            // Isi data sertifikat
+            document.getElementById('cert-player-name').textContent = gameState.playerName;
+            document.getElementById('cert-score').textContent = gameState.score;
+            document.getElementById('cert-crystals').textContent = `${gameState.crystals}/3`;
+            document.getElementById('cert-rating').textContent = `${gameState.rating}/5 ★`;
+            document.getElementById('cert-fav').textContent = favPart;
+            document.getElementById('cert-example').textContent = `"${realExample}"`;
+
+            const today = new Date();
+            const dateStr = today.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+            document.getElementById('cert-date').textContent = `Diterbitkan di Pulau Fungsi • ${dateStr}`;
+
+            // Tampilkan Sertifikat
+            document.getElementById('reflection-form').classList.add('hidden');
+            document.getElementById('certificate-area').classList.remove('hidden');
+
+            playSound('correct');
+            showToast('Selamat! Sertifikat Alkemis berhasil diterbitkan!', 'fa-award');
+        }
+
+        function copyReflectionSummary() {
+            const summaryText = 
+`=== LAPORAN EKSPEDISI MESIN ALKIMIA (FUNGSI KOMPOSISI) ===
+Nama Siswa      : ${gameState.playerName}
+Skor Energi     : ${gameState.score} Poin
+Kristal Energi  : ${gameState.crystals}/3
+Sisa Nyawa      : ${gameState.hearts}/3
+Tingkat Paham   : ${gameState.rating}/5 Bintang
+Bagian Berkesan : ${gameState.favoritePart}
+Contoh Nyata    : ${gameState.realWorldExample}
+=========================================================`;
+
+            // Menggunakan textarea sementara + document.execCommand('copy') sesuai standar kompatibilitas iframe
+            const tempTextArea = document.createElement('textarea');
+            tempTextArea.value = summaryText;
+            tempTextArea.style.position = 'fixed';
+            tempTextArea.style.left = '-9999px';
+            document.body.appendChild(tempTextArea);
+            tempTextArea.select();
+
+            try {
+                document.execCommand('copy');
+                playSound('click');
+                showToast('Ringkasan refleksi berhasil disalin! Siap ditempel ke chat/form guru.', 'fa-check-double');
+            } catch (err) {
+                showToast('Gagal menyalin teks otomatis.', 'fa-triangle-exclamation');
+            } finally {
+                document.body.removeChild(tempTextArea);
+            }
+        }
+
+        function resetFullGame() {
+            gameState.score = 0;
+            gameState.hearts = 3;
+            gameState.crystals = 0;
+            gameState.currentQuestionIndex = 0;
+            gameState.rating = 0;
+            document.getElementById('ref-realworld').value = '';
+            setRating(0);
+            document.getElementById('rating-label').textContent = 'Pilih Bintang (1-5)';
+            updateHUDStats();
+            goToStage(0);
+        }
+    </script>
+</body>
+</html>
